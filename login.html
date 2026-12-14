@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MedSchedule</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .login-page {
+            min-height: 100vh;
+            background: #f0f5fa;
+            padding: 40px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Segoe UI", Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .login-page * {
+            box-sizing: border-box;
+        }
+
+        .login-page .login-container {
+            width: 100%;
+            max-width: 440px;
+            margin: auto;
+            padding: 38px;
+            background: #ffffff;
+            border: 1px solid #e2eaf2;
+            border-radius: 12px;
+            box-shadow: 0 10px 35px rgba(0, 45, 85, 0.08);
+        }
+
+        .login-brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-brand img {
+            display: block;
+            width: 66px;
+            height: 66px;
+            object-fit: contain;
+            margin: 0 auto 10px;
+        }
+
+        .login-brand .university-name {
+            margin: 0;
+            color: #003b70;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .login-brand .centre-name {
+            margin: 5px 0 20px;
+            color: #718399;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+        }
+
+        .login-brand h1 {
+            margin: 0;
+            color: #082b4c;
+            font-size: 28px;
+            font-weight: 750;
+        }
+
+        .login-brand .page-description {
+            margin: 8px 0 0;
+            color: #718399;
+            font-size: 14px;
+        }
+
+        .login-page .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-page .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #243f59;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .login-page .form-group input {
+            width: 100%;
+            min-height: 46px;
+            padding: 11px 13px;
+            border: 1px solid #d6e0ea;
+            border-radius: 6px;
+            background: #fbfdff;
+            color: #19324b;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .login-page .form-group input:focus {
+            border-color: #1769aa;
+            box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.10);
+            background: #ffffff;
+        }
+
+        .login-page .form-group input::placeholder {
+            color: #9aaaba;
+        }
+
+        .login-page .login-options {
+            margin: -5px 0 20px;
+            text-align: right;
+        }
+
+        .login-page .login-options a {
+            color: #07558f;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .login-page .login-options a:hover {
+            text-decoration: underline;
+        }
+
+        .login-page .login-submit {
+            width: 100%;
+            min-height: 47px;
+            border: none;
+            border-radius: 6px;
+            background: #003b70;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .login-page .login-submit:hover {
+            background: #07558f;
+        }
+
+        .login-page .register-link {
+            margin-top: 24px;
+            text-align: center;
+            color: #718399;
+            font-size: 13px;
+        }
+
+        .login-page .register-link a {
+            color: #07558f;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .login-page .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .login-page .back-home {
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .login-page .back-home a {
+            color: #526b82;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .login-page .back-home a:hover {
+            color: #003b70;
+        }
+
+        /* Login error message */
+        .login-error {
+            display: none;
+            margin-bottom: 20px;
+            padding: 12px 14px;
+            border: 1px solid #f2caca;
+            border-radius: 6px;
+            background: #fff1f1;
+            color: #b42318;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .login-page {
+                padding: 20px 12px;
+            }
+
+            .login-page .login-container {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <div class="login-container">
+
+            <div class="login-brand">
+
+                <img src="images/buk-logo.jpg"
+                     alt="Bayero University Kano Logo">
+
+                <p class="university-name">
+                    BAYERO UNIVERSITY, KANO
+                </p>
+
+                <p class="centre-name">
+                    MEDICAL CENTRE
+                </p>
+
+                <h1>MedSchedule</h1>
+
+                <p class="page-description">
+                    Returning Student Login
+                </p>
+
+            </div>
+
+            <div id="loginError" class="login-error" role="alert">
+            </div>
+
+            
+<form class="login-form" action="login.php" method="POST" autocomplete="off">
+
+    <div class="form-group">
+        <label for="matric_number">Matriculation Number</label>
+        <input
+            type="text"
+            id="matric_number"
+            name="matric_number"
+            placeholder="Enter your BUK matriculation number"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        >
+    </div>
+
+    <div class="login-options">
+        <a href="#" onclick="alert('Password recovery will be available in the full version of MedSchedule.'); return false;">
+            Forgot Password?
+        </a>
+    </div>
+
+    <button type="submit" class="login-submit">
+        Login
+    </button>
+
+</form>
+
+
+            <div class="register-link">
+                <p>
+                    New student?
+                    <a href="register.html">Create an account</a>
+                </p>
+            </div>
+
+            <div class="back-home">
+                <a href="index.html">← Back to Home</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const loginParams = new URLSearchParams(window.location.search);
+        const loginError = document.getElementById("loginError");
+
+        if (loginParams.get("error") === "invalid") {
+            loginError.textContent =
+                "Invalid matriculation number or password. Please try again.";
+
+            loginError.classList.add("show");
+        } else if (loginParams.get("error") === "empty") {
+            loginError.textContent =
+                "Please enter your matriculation number and password.";
+
+            loginError.classList.add("show");
+        }
+
+        if (loginParams.has("error")) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    </script>
+
+</body>
+</html>

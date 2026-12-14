@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedSchedule | Medical Appointment System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f9fc;
+            color: #1f2937;
+        }
+
+        /* Navigation */
+        nav {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #174f83;
+}
+
+.logo img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #1769aa;
+        }
+
+        .login-btn {
+            padding: 10px 20px;
+            background: #003b70;
+            color: white !important;
+            border-radius: 6px;
+        }
+
+        /* Hero */
+        .hero {
+    min-height: 530px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 8%;
+    position: relative;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 35, 75, 0.88),
+            rgba(0, 59, 112, 0.68)
+        ),
+        url("buk-clinic.jpg") center center / cover no-repeat;
+}
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #0f766e;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .appointment-btn {
+            display: inline-block;
+            padding: 14px 25px;
+            background: #0f766e;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .appointment-btn:hover {
+            background: #1769aa;
+        }
+
+        .hero-card {
+            width: 380px;
+            height: 300px;
+            background: #e1edf8;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+        }
+    
+/* =====================================
+   MEDSCHEDULE - COMPLETE BLUE HOMEPAGE
+===================================== */
+
+:root {
+    --buk-blue: #003b70;
+    --buk-medium: #1769aa;
+    --buk-light: #edf5fc;
+    --buk-pale: #f5f9fe;
+    --buk-border: #d9e7f5;
+    --buk-text: #26384a;
+}
+
+/* Navigation */
+nav {
+    background: #ffffff;
+    border-bottom: 1px solid var(--buk-border);
+}
+
+.logo {
+    color: var(--buk-blue);
+}
+
+.nav-links a:hover {
+    color: var(--buk-medium);
+}
+
+.login-btn {
+    background: var(--buk-blue);
+}
+
+.login-btn:hover {
+    background: var(--buk-medium);
+}
+
+/* Hero */
+.hero {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 35, 75, 0.88),
+            rgba(0, 59, 112, 0.68)
+        ),
+        url("buk-clinic.jpg") center center / cover no-repeat;
+}
+
+.hero-content h1 {
+    color: #ffffff;
+    font-weight: 800;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.hero-content h1 span {
+    color: #9fd0ff;
+}
+
+.hero-content p {
+    color: #f0f6ff;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 510px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.appointment-btn {
+    background: var(--buk-blue);
+}
+
+.appointment-btn:hover {
+    background: var(--buk-medium);
+}
+
+.hero-card {
+    background: #dceafa;
+}
+
+/* General section headings */
+.appointment-header h2,
+.doctors-header h2,
+.how-header h2,
+.features-header h2,
+.about-content h2 {
+    color: var(--buk-blue);
+}
+
+.section-label {
+    color: var(--buk-medium);
+}
+
+/* Appointment section */
+.appointment-section {
+    background: #ffffff;
+}
+
+.appointment-card {
+    border-color: var(--buk-border);
+}
+
+.find-doctor-btn {
+    background: var(--buk-blue);
+}
+
+.find-doctor-btn:hover {
+    background: var(--buk-medium);
+}
+
+/* Doctors */
+.doctors-section {
+    background: var(--buk-pale);
+}
+
+.doctor-card {
+    border: 1px solid var(--buk-border);
+}
+
+.doctor-image {
+    background: #e1edf8;
+}
+
+.specialty {
+    color: var(--buk-medium);
+}
+
+.doctor-btn {
+    background: var(--buk-blue);
+}
+
+.doctor-btn:hover {
+    background: var(--buk-medium);
+}
+
+/* How it works */
+.how-it-works {
+    background: #ffffff;
+}
+
+.step-card {
+    border-color: var(--buk-border);
+}
+
+.step-number {
+    color: var(--buk-medium);
+}
+
+.step-icon {
+    background: var(--buk-light);
+}
+
+/* Features */
+.features-section {
+    background: var(--buk-pale);
+}
+
+.feature-card {
+    border-color: var(--buk-border);
+}
+
+.feature-icon {
+    background: #e1edf8;
+}
+
+/* Call to action */
+.cta-section {
+    background: linear-gradient(120deg, #003b70, #1769aa);
+}
+
+.cta-content h2 {
+    color: #ffffff;
+}
+
+.cta-content p {
+    color: #e0edfa;
+}
+
+.cta-btn {
+    background: #ffffff;
+    color: var(--buk-blue);
+}
+
+.cta-btn:hover {
+    background: #eaf3fc;
+}
+
+/* About */
+.about-section {
+    background: #ffffff;
+}
+
+.about-content h2 {
+    color: var(--buk-blue);
+}
+
+/* Footer */
+.footer {
+    background: #082b4c;
+}
+
+.footer h3,
+.footer h4 {
+    color: #ffffff;
+}
+
+.footer p,
+.footer a {
+    color: #d2e1f0;
+}
+
+.footer a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    border-top-color: #31516e;
+}
+
+/* =====================================
+   MEDSCHEDULE - VISUAL POLISH
+===================================== */
+
+/* Smooth page appearance */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #26384a;
+    line-height: 1.6;
+}
+
+/* Navigation refinement */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0 7%;
+    height: 76px;
+    box-shadow: 0 3px 15px rgba(0, 45, 90, 0.07);
+}
+
+.logo {
+    font-size: 23px;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    transition: color 0.2s ease;
+}
+
+/* Hero refinement */
+.hero {
+    min-height: 530px;
+    padding: 80px 8%;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 590px;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.12;
+}
+
+.hero-content p {
+    max-width: 510px;
+    font-size: 17px;
+}
+
+.appointment-btn {
+    border-radius: 8px;
+    padding: 15px 28px;
+    box-shadow: 0 7px 18px rgba(0, 59, 112, 0.16);
+}
+
+/* Hero visual area */
+.hero-card {
+    border: 1px solid #d5e5f5;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 59, 112, 0.09);
+}
+
+/* Section spacing */
+.appointment-section,
+.doctors-section,
+.how-it-works,
+.features-section,
+.about-section {
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.appointment-header,
+.doctors-header,
+.how-header,
+.features-header {
+    max-width: 680px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.appointment-header h2,
+.doctors-header h2,
+.how-header h2,
+.features-header h2,
+.about-content h2 {
+    font-size: 34px;
+    line-height: 1.2;
+    margin: 12px 0 15px;
+    letter-spacing: -0.7px;
+}
+
+/* Appointment card */
+.appointment-card {
+    border: 1px solid #dce8f4;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 59, 112, 0.07);
+}
+
+/* Doctor cards */
+.doctor-card {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 59, 112, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0, 59, 112, 0.11);
+}
+
+.doctor-image {
+    min-height: 150px;
+}
+
+/* How it works cards */
+.step-card {
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 59, 112, 0.05);
+}
+
+/* Feature cards */
+.feature-card {
+    border: 1px solid #e0eaf4;
+    border-radius: 15px;
+    box-shadow: 0 7px 22px rgba(0, 59, 112, 0.04);
+    transition: transform 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Call to action */
+.cta-section {
+    padding: 75px 8%;
+}
+
+.cta-content h2 {
+    font-size: 35px;
+    line-height: 1.25;
+}
+
+/* About section */
+.about-content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.about-content p {
+    line-height: 1.9;
+    color: #596b7d;
+}
+
+/* Footer */
+.footer {
+    padding-top: 55px;
+}
+
+.footer-container {
+    gap: 35px;
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+    nav {
+        height: auto;
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-card {
+        width: 100%;
+        max-width: 380px;
+    }
+
+    .appointment-header h2,
+    .doctors-header h2,
+    .how-header h2,
+    .features-header h2,
+    .about-content h2 {
+        font-size: 28px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+    <img src="buk-logo.jpg" alt="BUK Logo">
+    <span>MedSchedule</span>
+</div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#doctors">Doctors</a></li>
+            <li><a href="appointment.html">Appointments</a></li>
+<li><a href="medication.html">Medication</a></li>
+<li><a href="dashboard.php">Dashboard</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="login.html" class="login-btn">Login</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Your Health, <span>Our Priority.</span>
+            </h1>
+
+            <p>
+                Book medical appointments easily, manage your schedule,
+                and stay on top of your healthcare with MedSchedule.
+            </p>
+
+            <a href="appointment.html" class="appointment-btn">
+                Book an Appointment
+            </a>
+
+        </div>
+
+
+        <div class="hero-card">
+            🩺
+        </div>
+
+    </section>
+
+    <!-- Appointment Section -->
+<section class="appointment-section">
+
+    <div class="appointment-header">
+        <p class="section-label">BOOK AN APPOINTMENT</p>
+
+        <h2>
+            Schedule Your Visit
+        </h2>
+
+        <p>
+            Choose your preferred doctor, date and time to book
+            your medical appointment.
+        </p>
+    </div>
+
+
+    <div class="appointment-card">
+
+        <div class="form-group">
+            <label for="doctor">Select Doctor</label>
+
+            <select id="doctor">
+                <option value="">Choose a doctor</option>
+                <option value="doctor1">Dr. Shamsudeen Dabawa - General Medicine</option>
+                <option value="doctor2">Dr. Oluwakiki Tolani - Pediatrics</option>
+                <option value="doctor3">Dr. Yusuf Yahaya - Cardiology</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label for="date">Select Date</label>
+
+            <input type="date" id="date">
+        </div>
+
+
+        <div class="form-group">
+            <label for="time">Select Time</label>
+
+            <select id="time">
+                <option value="">Choose a time</option>
+                <option value="09:00">09:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="14:00">02:00 PM</option>
+                <option value="15:00">03:00 PM</option>
+            </select>
+        </div>
+
+
+        <button class="find-doctor-btn">
+            Continue Booking
+        </button>
+
+    </div>
+
+</section>
+<!-- Doctors Section -->
+<section class="doctors-section" id="doctors"></section>
+
+    <div class="doctors-header">
+        <p class="section-label">OUR DOCTORS</p>
+
+        <h2>Meet Our Specialists</h2>
+
+        <p>
+            Our experienced medical professionals are here to provide
+            you with quality and personalized healthcare.
+        </p>
+    </div>
+
+
+    <div class="doctors-grid">
+
+        <!-- Doctor 1 -->
+        <div class="doctor-card">
+
+            <div class="doctor-image">
+                👨‍⚕️
+            </div>
+
+            <div class="doctor-info">
+                <h3>Dr. Yahaya Lukman</h3>
+
+                <p class="specialty">
+                    General Medicine
+                </p>
+
+                <p class="doctor-description">
+                    Experienced in general healthcare, diagnosis,
+                    and preventive medicine.
+                </p>
+
+                <button class="doctor-btn">
+                    Book Appointment
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- Doctor 2 -->
+        <div class="doctor-card">
+
+            <div class="doctor-image">
+                👩‍⚕️
+            </div>
+
+            <div class="doctor-info">
+                <h3>Dr. Eniola Precious</h3>
+
+                <p class="specialty">
+                    Pediatrics
+                </p>
+
+                <p class="doctor-description">
+                    Specializes in healthcare and treatment
+                    for children and young patients.
+                </p>
+
+                <button class="doctor-btn">
+                    Book Appointment
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- Doctor 3 -->
+        <div class="doctor-card">
+
+            <div class="doctor-image">
+                👨‍⚕️
+            </div>
+
+            <div class="doctor-info">
+                <h3>Dr. Hassan Abdulbasit</h3>
+
+                <p class="specialty">
+                    Cardiology
+                </p>
+
+                <p class="doctor-description">
+                    Focused on cardiovascular health, diagnosis,
+                    and patient care.
+                </p>
+
+                <button class="doctor-btn">
+                    Book Appointment
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- How It Works Section -->
+<section class="how-it-works">
+
+    <div class="how-header">
+        <p class="section-label">HOW IT WORKS</p>
+
+        <h2>Healthcare Made Simple</h2>
+
+        <p>
+            Getting the healthcare you need is only a few steps away.
+        </p>
+    </div>
+
+
+    <div class="steps-container">
+
+        <!-- Step 1 -->
+        <div class="step-card">
+
+            <div class="step-number">
+                01
+            </div>
+
+            <div class="step-icon">
+                👨‍⚕️
+            </div>
+
+            <h3>Choose a Doctor</h3>
+
+            <p>
+                Browse available doctors and choose the specialist
+                that best suits your healthcare needs.
+            </p>
+
+        </div>
+
+
+        <!-- Step 2 -->
+        <div class="step-card">
+
+            <div class="step-number">
+                02
+            </div>
+
+            <div class="step-icon">
+                📅
+            </div>
+
+            <h3>Book an Appointment</h3>
+
+            <p>
+                Select a convenient date and time and submit
+                your appointment request.
+            </p>
+
+        </div>
+
+
+        <!-- Step 3 -->
+        <div class="step-card">
+
+            <div class="step-number">
+                03
+            </div>
+
+            <div class="step-icon">
+                🏥
+            </div>
+
+            <h3>Visit the Clinic</h3>
+
+            <p>
+                Attend your scheduled appointment and receive
+                the medical care you need.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Features Section -->
+<section class="features-section">
+
+    <div class="features-header">
+        <p class="section-label">WHY CHOOSE MEDSCHEDULE</p>
+
+        <h2>Everything You Need for Better Healthcare</h2>
+
+        <p>
+            Our system makes it easier for patients and healthcare
+            providers to manage appointments and stay organized.
+        </p>
+    </div>
+
+
+    <div class="features-grid">
+
+        <!-- Feature 1 -->
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                📅
+            </div>
+
+            <h3>Easy Appointment Scheduling</h3>
+
+            <p>
+                Book and manage medical appointments quickly
+                without unnecessary paperwork.
+            </p>
+
+        </div>
+
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🔔
+            </div>
+
+            <h3>Medication Reminders</h3>
+
+            <p>
+                Set reminders for your medications and stay
+                consistent with your treatment plan.
+            </p>
+
+        </div>
+
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                📴
+            </div>
+
+            <h3>Offline Access</h3>
+
+            <p>
+                Continue using important appointment features
+                even when an internet connection is unavailable.
+            </p>
+
+        </div>
+
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🔄
+            </div>
+
+            <h3>Automatic Synchronization</h3>
+
+            <p>
+                Appointments created offline can synchronize
+                when an internet connection becomes available.
+            </p>
+
+        </div>
+
+
+        <!-- Feature 5 -->
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                👨‍⚕️
+            </div>
+
+            <h3>Doctor Management</h3>
+
+            <p>
+                Find available doctors and view their medical
+                specialties before booking an appointment.
+            </p>
+
+        </div>
+
+
+        <!-- Feature 6 -->
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🔒
+            </div>
+
+            <h3>Secure Patient Information</h3>
+
+            <p>
+                Keep patient appointment and healthcare information
+                organized and protected.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Call To Action Section -->
+<section class="cta-section">
+
+    <div class="cta-content">
+
+        <h2>Ready to Take Care of Your Health?</h2>
+
+        <p>
+            Book your medical appointment today and take
+            the next step toward better healthcare.
+        </p>
+
+        <a href="appointment.html" class="cta-btn">
+            Book an Appointment
+        </a>
+
+    </div>
+
+</section>
+<section class="about-section" id="about">
+
+    <div class="about-content">
+
+        <p class="section-label">ABOUT MEDSCHEDULE</p>
+
+        <h2>Simple Healthcare, Made Easier</h2>
+
+        <p>
+            MedSchedule is a web-based healthcare system designed to
+            help patients manage medical appointments and medication
+            reminders with ease.
+        </p>
+
+        <p>
+            The system provides a simple and accessible way to schedule
+            appointments, keep track of medications, and stay organized
+            with important healthcare activities.
+        </p>
+
+    </div>
+
+</section>
+<!-- Footer -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <h3>MedSchedule</h3>
+
+            <p>
+                Making healthcare appointments simple,
+                accessible, and organized.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>Quick Links</h4>
+ 
+            <a href="#">Home</a>
+            <a href="#doctors">Doctors</a>
+            <li><a href="appointment.html">Appointments</a></li>
+            <a href="#">About</a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>For Patients</h4>
+
+            <a href="#">Book Appointment</a>
+            <a href="#">Medication Reminders</a>
+            <a href="#">My Appointments</a>
+            <a href="#">Help & Support</a>
+
+        </div>
+
+
+        <div class="footer-contact">
+
+            <h4>Contact</h4>
+
+            <p>📧 support@medschedule.com</p>
+            <p>📞 +234 807 776 4590</p>
+            <p>📍 Nigeria</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 MedSchedule. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+</body>
+</html>

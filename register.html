@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | MedSchedule</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .register-page {
+            min-height: 100vh;
+            background: #f0f5fa;
+            padding: 35px 15px;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .register-page .login-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 35px 38px;
+            background: #ffffff;
+            border: 1px solid #e2eaf2;
+            border-radius: 12px;
+            box-shadow: 0 10px 35px rgba(0, 45, 85, 0.08);
+        }
+
+        .register-brand {
+            text-align: center;
+            margin-bottom: 27px;
+        }
+
+        .register-brand img {
+            display: block;
+            width: 66px;
+            height: 66px;
+            object-fit: contain;
+            margin: 0 auto 10px;
+        }
+
+        .register-brand .university-name {
+            margin: 0;
+            color: #003b70;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .register-brand .centre-name {
+            margin: 5px 0 20px;
+            color: #718399;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+        }
+
+        .register-brand h1 {
+            margin: 0;
+            color: #082b4c;
+            font-size: 27px;
+            font-weight: 750;
+        }
+
+        .register-brand .page-description {
+            margin: 8px 0 0;
+            color: #718399;
+            font-size: 14px;
+        }
+
+        .register-form .form-group {
+            margin-bottom: 18px;
+        }
+
+        .register-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #243f59;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .register-form input {
+            width: 100%;
+            min-height: 45px;
+            padding: 11px 13px;
+            border: 1px solid #d6e0ea;
+            border-radius: 6px;
+            background: #fbfdff;
+            color: #19324b;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .register-form input:focus {
+            border-color: #1769aa;
+            box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.10);
+            background: #ffffff;
+        }
+
+        .register-form input::placeholder {
+            color: #9aaaba;
+        }
+
+        .register-form .login-submit {
+            width: 100%;
+            min-height: 47px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 6px;
+            background: #003b70;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .register-form .login-submit:hover {
+            background: #07558f;
+        }
+
+        .register-page .register-link {
+            margin-top: 23px;
+            text-align: center;
+            color: #718399;
+            font-size: 13px;
+        }
+
+        .register-page .register-link a {
+            color: #07558f;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .register-page .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .register-page .back-home {
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .register-page .back-home a {
+            color: #526b82;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .register-page .back-home a:hover {
+            color: #003b70;
+        }
+
+        @media (max-width: 520px) {
+            .register-page {
+                padding: 20px 12px;
+            }
+
+            .register-page .login-container {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-page register-page">
+
+        <div class="login-container">
+
+            <div class="register-brand">
+
+                <img src="images/buk-logo.jpg"
+                     alt="Bayero University Kano Logo">
+
+                <p class="university-name">
+                    BAYERO UNIVERSITY, KANO
+                </p>
+
+                <p class="centre-name">
+                    MEDICAL CENTRE
+                </p>
+
+                <h1>MedSchedule</h1>
+
+                <p class="page-description">
+                    New Student Registration
+                </p>
+
+            </div>
+
+            <form class="register-form"
+                  action="register.php"
+                  method="POST">
+
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="matric_number">Matriculation Number</label>
+                    <input
+                        type="text"
+                        id="matric_number"
+                        name="matric_number"
+                        placeholder="Enter your BUK matriculation number"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        placeholder="Confirm your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="register-link">
+                <p>
+                    Already registered?
+                    <a href="login.html">
+                        Login with your matriculation number
+                    </a>
+                </p>
+            </div>
+
+            <div class="back-home">
+                <a href="index.html">← Back to Home</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

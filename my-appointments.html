@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Appointments | MedSchedule</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* MEDSCHEDULE APPOINTMENT RECORDS */
+
+        body.ms-my-appointments {
+            margin: 0;
+            background: #f1f5fa;
+            color: #19324b;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .ms-my-appointments * {
+            box-sizing: border-box;
+        }
+
+        /* NAVIGATION */
+
+        .ms-my-appointments .records-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 13px 5%;
+            background: #ffffff;
+            border-bottom: 1px solid #e1e9f1;
+            box-shadow: 0 3px 12px rgba(0, 45, 85, 0.04);
+        }
+
+        .ms-my-appointments .records-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #082b4c;
+            font-size: 22px;
+            font-weight: 750;
+            text-decoration: none;
+        }
+
+        .ms-my-appointments .records-brand img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .ms-my-appointments .records-nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .ms-my-appointments .records-nav-links a {
+            color: #526b82;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .ms-my-appointments .records-nav-links a:hover,
+        .ms-my-appointments .records-nav-links a.active {
+            color: #07558f;
+        }
+
+        .ms-my-appointments .records-nav-links .records-dashboard {
+            padding: 9px 15px;
+            border-radius: 5px;
+            background: #003b70;
+            color: #ffffff;
+        }
+
+        /* MAIN PAGE */
+
+        .ms-my-appointments .appointments-page {
+            width: 100%;
+            max-width: 1160px;
+            margin: auto;
+            padding: 43px 24px 65px;
+        }
+
+        /* PAGE INTRODUCTION */
+
+        .ms-my-appointments .records-intro {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            padding: 30px 32px;
+            border: 1px solid #e0e9f2;
+            border-radius: 11px;
+            background: #ffffff;
+            box-shadow: 0 5px 18px rgba(0, 45, 85, 0.035);
+        }
+
+        .ms-my-appointments .records-intro::after {
+            content: "";
+            position: absolute;
+            right: -45px;
+            top: -90px;
+            width: 220px;
+            height: 220px;
+            border: 1px solid #e3edf7;
+            border-radius: 50%;
+            box-shadow: 0 0 0 25px #f6f9fc,
+                        0 0 0 50px #fbfdff;
+            pointer-events: none;
+        }
+
+        .ms-my-appointments .intro-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .ms-my-appointments .records-label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0 0 11px;
+            color: #1769aa;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+        }
+
+        .ms-my-appointments .records-label::before {
+            content: "";
+            width: 24px;
+            height: 2px;
+            background: #1769aa;
+        }
+
+        .ms-my-appointments .records-intro h1 {
+            margin: 0 0 10px;
+            color: #082b4c;
+            font-size: 32px;
+            line-height: 1.3;
+        }
+
+        .ms-my-appointments .records-intro p:last-child {
+            max-width: 590px;
+            margin: 0;
+            color: #718399;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .ms-my-appointments .intro-icon {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            height: 75px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: #eaf2fa;
+            color: #07558f;
+            font-size: 34px;
+        }
+
+        /* SECTION HEADING */
+
+        .ms-my-appointments .records-section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 31px 0 18px;
+        }
+
+        .ms-my-appointments .records-section-heading h2 {
+            margin: 0;
+            color: #082b4c;
+            font-size: 19px;
+        }
+
+        .ms-my-appointments .records-section-heading p {
+            margin: 5px 0 0;
+            color: #8494a5;
+            font-size: 12px;
+        }
+
+        .ms-my-appointments .records-section-tag {
+            padding: 7px 12px;
+            border: 1px solid #d7e6f4;
+            border-radius: 20px;
+            background: #edf5fc;
+            color: #07558f;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* APPOINTMENT LIST */
+
+        .ms-my-appointments #appointmentList {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 19px;
+        }
+
+        /* APPOINTMENT CARD */
+
+        .ms-my-appointments .appointment-card {
+            position: relative;
+            overflow: hidden;
+            padding: 25px 27px;
+            border: 1px solid #dce7f1;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0 5px 18px rgba(0, 45, 85, 0.045);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .ms-my-appointments .appointment-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #07558f;
+        }
+
+        .ms-my-appointments .appointment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 23px rgba(0, 45, 85, 0.075);
+        }
+
+        .ms-my-appointments .appointment-card h2 {
+            margin: 0 0 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e8eef4;
+            color: #082b4c;
+            font-size: 19px;
+        }
+
+        .ms-my-appointments .appointment-card p {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 0;
+            padding: 12px 13px;
+            border: 1px solid #edf2f7;
+            border-radius: 6px;
+            background: #f8fbfe;
+            color: #526b82;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .ms-my-appointments .appointment-card p strong {
+            min-width: 115px;
+            flex-shrink: 0;
+            color: #07558f;
+            font-weight: 700;
+        }
+
+        /* APPOINTMENT INFORMATION GRID */
+
+        .ms-my-appointments .appointment-card {
+            display: block;
+        }
+
+        .ms-my-appointments .appointment-card p + p {
+            margin-top: 9px;
+        }
+
+        /* STATUS */
+
+        .ms-my-appointments .appointment-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            padding: 13px 15px;
+            border: 1px solid #d9e8f5;
+            border-radius: 7px;
+            background: #eff6fc;
+            color: #07558f;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .ms-my-appointments .appointment-status span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            margin-right: 6px;
+            border-radius: 50%;
+            background: #07558f;
+            color: #ffffff;
+            font-size: 12px;
+        }
+
+        .ms-my-appointments .appointment-status strong {
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #dcecf9;
+            color: #07558f;
+            font-size: 11px;
+        }
+
+        /* CANCEL BUTTON */
+
+        .ms-my-appointments .cancel-appointment {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            margin-top: 18px;
+            padding: 10px 17px;
+            border: 1px solid #b9cde0;
+            border-radius: 5px;
+            background: #ffffff;
+            color: #07558f;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .ms-my-appointments .cancel-appointment:hover {
+            border-color: #003b70;
+            background: #003b70;
+            color: #ffffff;
+        }
+
+        /* EMPTY APPOINTMENT STATE */
+
+        .ms-my-appointments .no-appointment {
+            padding: 55px 25px;
+            border: 1px dashed #b9cde0;
+            border-radius: 10px;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .ms-my-appointments .no-appointment::before {
+            content: "📅";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #eaf2fa;
+            font-size: 29px;
+        }
+
+        .ms-my-appointments .no-appointment h2 {
+            margin: 0 0 10px;
+            color: #082b4c;
+            font-size: 21px;
+        }
+
+        .ms-my-appointments .no-appointment p {
+            margin: 0 auto 22px;
+            color: #718399;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .ms-my-appointments .no-appointment a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 19px;
+            border-radius: 5px;
+            background: #003b70;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .ms-my-appointments .no-appointment a:hover {
+            background: #07558f;
+        }
+
+        /* BOOK ANOTHER APPOINTMENT */
+
+        .ms-my-appointments .book-another {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .ms-my-appointments .book-another a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 11px 19px;
+            border-radius: 5px;
+            background: #003b70;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .ms-my-appointments .book-another a:hover {
+            background: #07558f;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+
+            .ms-my-appointments .records-nav {
+                justify-content: center;
+            }
+
+            .ms-my-appointments .records-nav-links {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .ms-my-appointments .records-nav-links a {
+                font-size: 12px;
+            }
+
+            .ms-my-appointments .appointments-page {
+                padding: 28px 15px 45px;
+            }
+
+            .ms-my-appointments .records-intro {
+                padding: 24px 19px;
+            }
+
+            .ms-my-appointments .records-intro h1 {
+                font-size: 26px;
+            }
+
+            .ms-my-appointments .intro-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 25px;
+            }
+
+            .ms-my-appointments .appointment-card {
+                padding: 21px 18px;
+            }
+
+            .ms-my-appointments .appointment-card p {
+                flex-direction: column;
+                gap: 3px;
+            }
+
+            .ms-my-appointments .appointment-card p strong {
+                min-width: 0;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            .ms-my-appointments .records-brand {
+                font-size: 19px;
+            }
+
+            .ms-my-appointments .intro-icon {
+                display: none;
+            }
+
+            .ms-my-appointments .records-section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .ms-my-appointments .book-another {
+                justify-content: stretch;
+            }
+
+            .ms-my-appointments .book-another a {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body class="ms-my-appointments">
+
+    <!-- NAVIGATION -->
+
+    <nav class="records-nav">
+
+        <a href="dashboard.php" class="records-brand">
+
+            <img
+                src="images/buk-logo.jpg"
+                alt="Bayero University Kano Logo"
+            >
+
+            <span>MedSchedule</span>
+
+        </a>
+
+
+        <ul class="records-nav-links">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="appointment.html">Book Appointment</a>
+            </li>
+
+            <li>
+                <a href="my-appointments.html" class="active">
+                    My Appointments
+                </a>
+            </li>
+
+            <li>
+                <a href="medication.html">Medication</a>
+            </li>
+
+            <li>
+                <a href="dashboard.php" class="records-dashboard">
+                    Dashboard
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="appointments-page">
+
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="records-intro">
+
+            <div class="intro-content">
+
+                <p class="records-label">
+                    BUK MEDICAL CENTRE
+                </p>
+
+                <h1>My Appointments</h1>
+
+                <p>
+                    Keep track of your scheduled medical visits.
+                    View your appointment information and manage
+                    your upcoming consultations from one place.
+                </p>
+
+            </div>
+
+
+            <div class="intro-icon">
+                🗓️
+            </div>
+
+        </section>
+
+
+        <!-- APPOINTMENT RECORDS -->
+
+        <section class="records-section">
+
+            <div class="records-section-heading">
+
+                <div>
+                    <h2>Appointment Records</h2>
+
+                    <p>
+                        Your saved appointment information
+                    </p>
+                </div>
+
+                <span class="records-section-tag">
+                    PATIENT RECORDS
+                </span>
+
+            </div>
+
+
+            <!-- APPOINTMENT FILTERS -->
+
+<button type="button"
+    class="appointment-filter active"
+    data-filter="upcoming"
+    style="background-color: #2563eb !important; color: white !important;">
+    Upcoming
+</button>
+
+<button type="button"
+    class="appointment-filter"
+    data-filter="cancelled"
+    style="background-color: #dc2626 !important; color: white !important;">
+    Cancelled
+</button>
+
+<button type="button"
+    class="appointment-filter"
+    data-filter="completed"
+    style="background-color: #16a34a !important; color: white !important;">
+    Completed
+</button>
+
+
+<!-- JAVASCRIPT DISPLAYS APPOINTMENTS HERE -->
+
+<div id="appointmentList"></div>
+
+
+        </section>
+
+
+        <!-- BOOK ANOTHER APPOINTMENT -->
+
+        <div class="book-another">
+
+            <a href="appointment.html">
+                + Book Another Appointment
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

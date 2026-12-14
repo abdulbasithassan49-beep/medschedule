@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medication Reminders | MedSchedule</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body.ms-medication {
+            margin: 0;
+            background: #f3f7fc;
+            color: #172b4d;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .ms-medication * {
+            box-sizing: border-box;
+        }
+
+        .ms-medication nav {
+            min-height: 78px;
+            padding: 12px 6%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            border-bottom: 1px solid #e6edf5;
+            box-shadow: 0 3px 15px rgba(20, 55, 100, 0.04);
+        }
+
+        .ms-medication .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #123f78;
+            font-size: 21px;
+            font-weight: 750;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+
+        .ms-medication .logo img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .ms-medication .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .ms-medication .nav-links a {
+            color: #52647b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .ms-medication .nav-links a:hover,
+        .ms-medication .nav-links a.active {
+            color: #1459a6;
+        }
+
+        .ms-medication .nav-links .login-btn {
+            background: #1459a6;
+            color: #ffffff;
+            padding: 10px 21px;
+            border-radius: 7px;
+        }
+
+        .ms-medication .nav-links .login-btn:hover {
+            background: #0e437f;
+            color: #ffffff;
+        }
+
+        .ms-medication .medication-page {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 55px 25px 75px;
+        }
+
+        .ms-medication .medication-heading {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .ms-medication .section-label {
+            display: inline-block;
+            color: #1763ad;
+            background: #e5f1ff;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin: 0 0 15px;
+        }
+
+        .ms-medication .medication-heading h1 {
+            color: #12345b;
+            font-size: clamp(29px, 4vw, 39px);
+            line-height: 1.2;
+            margin: 0 0 12px;
+            letter-spacing: -1px;
+        }
+
+        .ms-medication .medication-heading > p:last-child {
+            color: #718096;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .ms-medication .medication-container {
+            display: grid;
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .ms-medication .medication-form,
+        .ms-medication .medication-list {
+            background: #ffffff;
+            border: 1px solid #e6edf5;
+            border-radius: 15px;
+            padding: 29px;
+            box-shadow: 0 8px 28px rgba(29, 63, 105, 0.055);
+        }
+
+        .ms-medication .panel-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 25px;
+            padding-bottom: 19px;
+            border-bottom: 1px solid #edf1f6;
+        }
+
+        .ms-medication .heading-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf3ff;
+            color: #1559a0;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .ms-medication .panel-heading h2 {
+            margin: 0 0 4px;
+            color: #173b66;
+            font-size: 19px;
+            font-weight: 750;
+        }
+
+        .ms-medication .panel-heading p {
+            margin: 0;
+            color: #8492a6;
+            font-size: 12px;
+        }
+
+        .ms-medication .form-group {
+            margin-bottom: 21px;
+        }
+
+        .ms-medication .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .ms-medication .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #344b67;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .ms-medication .form-group input,
+        .ms-medication .form-group select {
+            width: 100%;
+            height: 49px;
+            padding: 0 14px;
+            border: 1px solid #dce5ef;
+            border-radius: 8px;
+            background-color: #fbfdff;
+            color: #263d59;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .ms-medication .form-group input::placeholder {
+            color: #a2afbf;
+        }
+
+        .ms-medication .form-group input:focus,
+        .ms-medication .form-group select:focus {
+            border-color: #347dc3;
+            box-shadow: 0 0 0 3px rgba(52, 125, 195, 0.11);
+            background: #ffffff;
+        }
+
+        .ms-medication .form-group select {
+            cursor: pointer;
+        }
+
+        .ms-medication .submit-booking {
+            width: 100%;
+            min-height: 49px;
+            border: none;
+            border-radius: 8px;
+            background: #1459a6;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            margin-top: 4px;
+        }
+
+        .ms-medication .submit-booking:hover {
+            background: #0e437f;
+            transform: translateY(-1px);
+        }
+
+        .ms-medication .form-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin-top: 19px;
+            padding: 13px;
+            background: #f1f7ff;
+            border-radius: 8px;
+            color: #627b98;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .ms-medication .form-note span {
+            color: #1763ad;
+            font-size: 15px;
+        }
+
+        .ms-medication #medicationList {
+            min-height: 220px;
+        }
+
+        .ms-medication .no-medication {
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px 15px;
+            background: #f8fbff;
+            border: 1px dashed #d6e2f0;
+            border-radius: 11px;
+        }
+
+        .ms-medication .no-medication::before {
+            content: "✚";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            margin-bottom: 15px;
+            border-radius: 50%;
+            background: #e8f2ff;
+            color: #2469ad;
+            font-size: 23px;
+        }
+
+        .ms-medication .no-medication h3 {
+            margin: 0 0 8px;
+            color: #29496d;
+            font-size: 16px;
+        }
+
+        .ms-medication .no-medication p {
+            max-width: 230px;
+            margin: 0;
+            color: #8795a8;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .ms-medication .medication-list > .panel-heading {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 850px) {
+            .ms-medication nav {
+                flex-direction: column;
+                padding: 16px 20px;
+            }
+
+            .ms-medication .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px 20px;
+            }
+
+            .ms-medication .medication-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .ms-medication .medication-page {
+                padding: 38px 15px 50px;
+            }
+
+            .ms-medication .medication-form,
+            .ms-medication .medication-list {
+                padding: 21px 17px;
+            }
+
+            .ms-medication .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .ms-medication .nav-links {
+                gap: 12px 15px;
+            }
+
+            .ms-medication .nav-links a {
+                font-size: 12px;
+            }
+
+            .ms-medication .medication-heading > p:last-child {
+                font-size: 13px;
+            }
+        }
+
+/* =================================
+   SAVED MEDICATION CARDS
+================================= */
+
+.ms-medication .medication-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #dce9f7;
+    border-left: 5px solid #1763ad;
+    border-radius: 13px;
+    padding: 21px;
+    margin-bottom: 17px;
+    box-shadow: 0 5px 18px rgba(20, 73, 130, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ms-medication .medication-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(20, 73, 130, 0.12);
+}
+
+.ms-medication .medication-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #edf2f8;
+}
+
+.ms-medication .medication-card-header h3 {
+    margin: 0;
+    color: #123f78;
+    font-size: 18px;
+    font-weight: 750;
+    text-transform: capitalize;
+}
+
+/* Reminder Set status */
+
+.ms-medication .reminder-active {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: #e8f3ff;
+    color: #1459a6;
+    border: 1px solid #cfe3fa;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.ms-medication .reminder-active::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #1681d8;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(22, 129, 216, 0.12);
+}
+
+/* Medication details */
+
+.ms-medication .medication-card > p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 11px 0;
+    color: #53677f;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f4f8;
+}
+
+.ms-medication .medication-card > p strong {
+    color: #29496d;
+    font-weight: 700;
+}
+
+.ms-medication .medication-card > p:nth-of-type(2) {
+    color: #1459a6;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+/* Remove medication button */
+
+.ms-medication .delete-medication {
+    width: 100%;
+    margin-top: 17px;
+    padding: 11px 15px;
+    border: 1px solid #d9e8f8;
+    border-radius: 8px;
+    background: #f1f7ff;
+    color: #1459a6;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ms-medication .delete-medication:hover {
+    background: #1459a6;
+    color: #ffffff;
+    border-color: #1459a6;
+}
+
+    </style>
+</head>
+
+<body class="ms-medication">
+
+    <nav>
+        <div class="logo">
+            <img src="images/buk-logo.jpg" alt="Bayero University Logo">
+            <span>MedSchedule</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="appointment.html">Book Appointment</a></li>
+            <li><a href="my-appointments.html">My Appointments</a></li>
+            <li><a href="medication.html" class="active">Medication</a></li>
+            <li><a href="login.html" class="login-btn">Login</a></li>
+        </ul>
+    </nav>
+
+    <main class="medication-page">
+
+        <div class="medication-heading">
+            <p class="section-label">BUK MEDICAL CENTRE</p>
+
+            <h1>Medication Reminders</h1>
+
+            <p>
+                Keep your medication routine organised.
+                Add your medicines and manage your scheduled reminders
+                in one convenient place.
+            </p>
+        </div>
+
+        <div class="medication-container">
+
+            <div class="medication-form">
+
+                <div class="panel-heading">
+                    <div class="heading-icon">＋</div>
+
+                    <div>
+                        <h2>Add Medication</h2>
+                        <p>Enter your medication details below</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="medicine-name">Medication Name</label>
+
+                    <input
+                        type="text"
+                        id="medicine-name"
+                        placeholder="e.g. Paracetamol"
+                    >
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="dosage">Dosage</label>
+
+                        <input
+                            type="text"
+                            id="dosage"
+                            placeholder="e.g. 500mg"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medication-time">Reminder Time</label>
+
+                        <input
+                            type="time"
+                            id="medication-time"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="frequency">Frequency</label>
+
+                    <select id="frequency">
+                        <option value="">Choose frequency</option>
+                        <option value="once-daily">Once daily</option>
+                        <option value="twice-daily">Twice daily</option>
+                        <option value="three-times-daily">
+                            Three times daily
+                        </option>
+                    </select>
+                </div>
+
+                <button
+                    type="button"
+                    class="submit-booking"
+                    id="addMedication"
+                >
+                    Add Medication
+                </button>
+
+                <div class="form-note">
+                    <span>ⓘ</span>
+                    <div>
+                        Medication reminders help you keep track of your
+                        routine. Always follow the instructions provided
+                        by your healthcare professional.
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="medication-list">
+
+                <div class="panel-heading">
+                    <div class="heading-icon">▤</div>
+
+                    <div>
+                        <h2>Your Medications</h2>
+                        <p>View your saved medication records</p>
+                    </div>
+                </div>
+
+                <div id="medicationList">
+
+                    <div class="no-medication">
+                        <h3>No Medications Added</h3>
+
+                        <p>
+                            Your saved medication reminders will appear here.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
